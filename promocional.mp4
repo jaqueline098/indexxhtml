@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Coca-Cola Vainilla &bull; Sabor Unico</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="stylesheet" type="text/css" href="../css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        .hero-vainilla {
+            background: linear-gradient(135deg, #CC0000, #8B0000, #4A0000);
+            color: white; padding: 48px 32px; border-radius: 24px; text-align: center;
+            position: relative; overflow: hidden; margin-bottom: 32px;
+        }
+        .hero-vainilla::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 80% 20%, rgba(255,215,0,0.2), transparent 60%);
+        }
+        .hero-vainilla * { position: relative; z-index: 1; }
+        .hero-vainilla h1 { color: #FFD700; }
+        .hero-vainilla p { color: rgba(255,255,255,0.9); text-indent: 0; text-align: center; max-width: 500px; margin: 0 auto; }
+        .tarjeta-caracteristica {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 24px 0;
+        }
+        .tarjeta-caracteristica > div {
+            padding: 24px; background: linear-gradient(135deg, #fff5f5, #fff); border-radius: 12px; border: 1px solid #ffe0e0; text-align: center;
+        }
+        .tarjeta-caracteristica > div h4 { color: #CC0000; font-family: 'Impact', 'Arial Black', sans-serif; }
+    </style>
+</head>
+<body>
+<noscript><div style="background:#FFD700;padding:16px;text-align:center;font-weight:600;border-bottom:3px solid #CC0000;">JavaScript deshabilitado. Activalo para una experiencia completa.</div></noscript>
+
+<header>
+    <span class="badge badge-gold">Sabor Unico</span>
+    <h1>COCA-COLA VAINILLA</h1>
+    <p>El sabor clasico con un toque de vainilla</p>
+</header>
+
+<nav>
+    <a href="../index.html" class="boton">Inicio</a>
+    <a href="vainilla.html" class="boton" style="background:#CC0000;color:white;">Vainilla</a>
+    <a href="zero.html" class="boton">Zero</a>
+    <a href="light.html" class="boton">Light</a>
+    <a href="contacto.html" class="boton">Contacto</a>
+</nav>
+
+<main>
+
+    <section class="hero-vainilla sin-borde sin-sombra">
+        <span class="badge badge-gold animado">Lanzado 2002</span>
+        <h1 class="animado animado-retraso1">VAINILLA</h1>
+        <p class="animado animado-retraso2">El clasico de siempre con un toque dulce y suave de vainilla natural.</p>
+    </section>
+
+    <section>
+        <h2 class="animado">DESCUBRE EL SABOR</h2>
+        <p class="letra-capital animado animado-retraso1">
+            <strong>Coca-Cola Vainilla</strong> es una variante de la clasica Coca-Cola con
+            un delicioso <em>sabor a vainilla</em>. Lanzada en <strong>2002</strong>,
+            ofrece una experiencia <strong>dulce y suave</strong>.
+        </p>
+        <blockquote class="animado animado-retraso2">
+            &ldquo;Coca-Cola Vainilla representa la combinacion perfecta entre el sabor clasico
+            y la suavidad de la vainilla.&rdquo;
+            <cite>&mdash; Master Taster, TCCC</cite>
+        </blockquote>
+        <h5 class="animado animado-retraso3">Edicion especial de vainilla</h5>
+        <h6 class="animado animado-retraso3">Desde 2002 endulzando momentos</h6>
+        <p class="animado animado-retraso3">
+            <ins>Novedad: Ahora en presentacion de 2 litros</ins><br>
+            <del>Anteriormente solo en lata y botella individual</del>
+        </p>
+    </section>
+
+    <section>
+        <h2 class="animado">CARACTERISTICAS</h2>
+        <div class="tarjeta-caracteristica animado animado-retraso1">
+            <div><h4>Calorias</h4><p style="text-indent:0;text-align:center;">140 kcal</p></div>
+            <div><h4>Azucar</h4><p style="text-indent:0;text-align:center;">39g</p></div>
+            <div><h4>Vainilla Natural</h4><p style="text-indent:0;text-align:center;">Extracto puro</p></div>
+            <div><h4>Cafeina</h4><p style="text-indent:0;text-align:center;">34 mg</p></div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="animado">INGREDIENTES</h2>
+        <ul class="lista-personalizada animado animado-retraso1">
+            <li><strong>Agua carbonatada</strong></li>
+            <li><em>Jarabe de maiz de alta fructosa</em></li>
+            <li>Extracto natural de <strong>vainilla</strong></li>
+            <li>Aromas naturales</li>
+            <li>Cafeina</li>
+        </ul>
+
+        <h3 class="animado">Proceso de Produccion</h3>
+        <ol class="lista-ordenada animado animado-retraso1">
+            <li>Mezcla de ingredientes secretos</li>
+            <li>Carbonatacion del agua</li>
+            <li>Adicion de extracto de vainilla</li>
+            <li>Embotellado y etiquetado</li>
+            <li>Distribucion global</li>
+        </ol>
+
+        <h3 class="animado">Glosario</h3>
+        <dl class="lista-definicion animado animado-retraso1">
+            <dt><dfn>Vainilla Natural</dfn></dt>
+            <dd>Extracto obtenido de la orquidea Vanilla planifolia</dd>
+            <dt><dfn>Carbonatacion</dfn></dt>
+            <dd>Proceso de disolucion de CO2 en el agua</dd>
+        </dl>
+    </section>
+
+    <section>
+        <h2 class="animado">ESPECIFICACIONES</h2>
+        <table class="animado animado-retraso1" summary="Especificaciones tecnicas de Coca-Cola Vainilla">
+            <caption>Detalles del Producto</caption>
+            <colgroup>
+                <col style="width:40%;background:rgba(204,0,0,0.03);">
+                <col style="width:60%;">
+            </colgroup>
+            <thead>
+                <tr><th id="atributo" scope="col">Atributo</th><th id="valor" scope="col">Valor</th></tr>
+            </thead>
+            <tbody>
+                <tr><td headers="atributo" scope="row">Calorias por lata</td><td headers="valor">140 kcal</td></tr>
+                <tr><td headers="atributo" scope="row">Azucar por lata</td><td headers="valor">39g</td></tr>
+                <tr><td headers="atributo" scope="row">Contenido neto</td><td headers="valor">355 ml</td></tr>
+                <tr><td headers="atributo" scope="row">Pais de origen</td><td headers="valor">Mexico</td></tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="2" style="text-align:center;font-size:0.85rem;color:#999;">Especificaciones sujetas a cambio</td>
+                </tr>
+            </tfoot>
+        </table>
+    </section>
+
+    <section>
+        <h2 class="animado">GALERIA</h2>
+        <div class="flex-container">
+            <div class="producto-card animado animado-retraso1">
+                <img src="../images/coca-vainilla.svg" alt="Lata de Coca-Cola Vainilla color rojo" name="vainilla-lata" height="250" width="120" border="0" class="img-sombra">
+                <h3>Coca-Cola Vainilla</h3>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="animado">SOLICITAR MUESTRA</h2>
+        <form action="procesar-muestra.php" method="post" enctype="multipart/form-data" class="animado animado-retraso1">
+            <fieldset style="border:2px solid #CC0000;border-radius:16px;padding:24px;background:rgba(255,255,255,0.5);">
+            <legend style="font-family:Impact,'Arial Black',sans-serif;color:#CC0000;padding:0 12px;font-size:1.2rem;text-transform:uppercase;">Solicitud de muestra</legend>
+            <div>
+                <label for="nombre-muestra">Nombre</label>
+                <input type="text" id="nombre-muestra" name="nombre" value="" size="35" maxlength="40" placeholder="Tu nombre">
+            </div>
+            <div>
+                <label for="email-muestra">Email</label>
+                <input type="email" id="email-muestra" name="email" value="" size="35" maxlength="60" placeholder="tu@email.com">
+            </div>
+            <div>
+                <label for="direccion">Direccion</label>
+                <textarea id="direccion" name="direccion" rows="3" cols="40" maxlength="200" placeholder="Direccion completa"></textarea>
+            </div>
+            <div>
+                <input type="submit" value="Solicitar muestra">
+                <input type="reset" value="Limpiar">
+            </div>
+            </fieldset>
+        </form>
+    </section>
+
+    <hr style="border:none;border-top:2px solid #CC0000;margin:48px 0;opacity:0.3;">
+
+</main>
+
+<footer>
+    <p style="color:#999;text-indent:0;text-align:center;">&copy; 2026 Coca-Cola Experience</p>
+    <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:8px;">
+        <a href="../index.html">Inicio</a>
+        <a href="mailto:info@coca-cola-experience.com">Email</a>
+    </div>
+</footer>
+
+<script type="text/javascript" src="../js/scripts.js"></script>
+<script type="text/javascript">
+    window.onload = function() {
+        init();
+        var res = operacionesCadenas("Coca-Cola Vainilla");
+        console.log("Pagina Vainilla - String test:", res.longitud, res.mayusculas);
+    };
+</script>
+</body>
+</html>

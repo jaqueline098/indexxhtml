@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Contacto &bull; Coca-Cola Experience</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="stylesheet" type="text/css" href="../css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        .mensaje-exito, .mensaje-error {
+            padding: 16px 20px; border-radius: 12px; margin: 16px 0; display: none;
+            font-weight: 500;
+        }
+        .mensaje-exito { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .mensaje-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .required::after { content: ' *'; color: #CC0000; font-weight: 700; }
+        .contacto-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 24px 0;
+        }
+    </style>
+</head>
+<body>
+<noscript>
+    <div style="background:#FFD700;padding:16px;text-align:center;font-weight:600;border-bottom:3px solid #CC0000;">
+        ATENCION: JavaScript necesario para la validacion del formulario. Activalo por favor.
+    </div>
+</noscript>
+
+<header>
+    <span class="badge badge-gold">Contacto</span>
+    <h1>CONTACTO</h1>
+    <p>Queremos escucharte</p>
+</header>
+
+<nav>
+    <a href="../index.html" class="boton">Inicio</a>
+    <a href="vainilla.html" class="boton">Vainilla</a>
+    <a href="zero.html" class="boton">Zero</a>
+    <a href="light.html" class="boton">Light</a>
+    <a href="contacto.html" class="boton" style="background:#CC0000;color:white;">Contacto</a>
+</nav>
+
+<main>
+
+    <section>
+        <h2 class="animado">INFORMACION DE CONTACTO</h2>
+        <div class="contacto-grid animado animado-retraso1">
+            <a href="mailto:info@coca-cola-experience.com" class="enlace-icono" style="padding:16px;border:1px solid #e0e0e0;border-radius:12px;">
+                info@coca-cola-experience.com
+            </a>
+            <a href="ftp://files.coca-cola.com/pub/" class="enlace-externo" style="padding:16px;border:1px solid #e0e0e0;border-radius:12px;">
+                Descargas FTP
+            </a>
+            <a href="../index.html" class="enlace-icono" style="padding:16px;border:1px solid #e0e0e0;border-radius:12px;">
+                Volver al inicio
+            </a>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="animado">FORMULARIO DE CONTACTO</h2>
+        <div id="mensaje-exito" class="mensaje-exito"></div>
+        <div id="mensaje-error" class="mensaje-error"></div>
+
+        <form class="animado animado-retraso1" action="enviar-contacto.php" method="post" enctype="multipart/form-data" onsubmit="return validarFormulario()">
+            <fieldset style="border:2px solid #CC0000;border-radius:16px;padding:24px;background:rgba(255,255,255,0.5);">
+            <legend style="font-family:Impact,'Arial Black',sans-serif;color:#CC0000;padding:0 12px;font-size:1.2rem;text-transform:uppercase;">Informaci&oacute;n personal</legend>
+            <div>
+                <label for="nombre" class="required">Nombre Completo</label>
+                <input type="text" id="nombre" name="nombre" value="" size="50" maxlength="60" placeholder="Ingresa tu nombre completo">
+            </div>
+            <div>
+                <label for="email" class="required">Correo Electronico</label>
+                <input type="email" id="email" name="email" value="" size="50" maxlength="80" placeholder="correo@ejemplo.com">
+            </div>
+            <div>
+                <label for="telefono" class="required">Telefono</label>
+                <input type="tel" id="telefono" name="telefono" value="" size="20" maxlength="15" placeholder="+52 555 123 4567">
+            </div>
+            <div>
+                <label for="sitio-web">Sitio Web</label>
+                <input type="url" id="sitio-web" name="sitio_web" value="" size="50" maxlength="100" placeholder="https://tusitio.com">
+            </div>
+            <div>
+                <label for="edad">Edad</label>
+                <input type="number" id="edad" name="edad" value="" size="5" maxlength="3" min="1" max="120" placeholder="25">
+            </div>
+            <div>
+                <label for="asunto" class="required">Asunto</label>
+                <select id="asunto" name="asunto">
+                    <option value="">Selecciona un asunto</option>
+                    <option value="consulta">Consulta general</option>
+                    <option value="pedido">Informacion de pedidos</option>
+                    <option value="sugerencia">Sugerencia</option>
+                    <option value="reclamo">Reclamo</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </div>
+            <div>
+                <label>Producto de interes</label>
+                <label style="display:inline-flex;align-items:center;margin-right:16px;cursor:pointer;">
+                    <input type="radio" name="producto_interes" value="vainilla"> Vainilla
+                </label>
+                <label style="display:inline-flex;align-items:center;margin-right:16px;cursor:pointer;">
+                    <input type="radio" name="producto_interes" value="zero" checked> Zero
+                </label>
+                <label style="display:inline-flex;align-items:center;cursor:pointer;">
+                    <input type="radio" name="producto_interes" value="light"> Light
+                </label>
+            </div>
+            <div>
+                <label>Servicios de interes</label>
+                <label style="display:inline-flex;align-items:center;margin-right:16px;cursor:pointer;">
+                    <input type="checkbox" name="servicios[]" value="informacion"> Informacion
+                </label>
+                <label style="display:inline-flex;align-items:center;margin-right:16px;cursor:pointer;">
+                    <input type="checkbox" name="servicios[]" value="muestras" checked> Muestras
+                </label>
+                <label style="display:inline-flex;align-items:center;margin-right:16px;cursor:pointer;">
+                    <input type="checkbox" name="servicios[]" value="eventos"> Eventos
+                </label>
+                <label style="display:inline-flex;align-items:center;cursor:pointer;">
+                    <input type="checkbox" name="servicios[]" value="newsletter"> Newsletter
+                </label>
+            </div>
+            <div>
+                <label for="mensaje" class="required">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" rows="6" cols="60" maxlength="1000" placeholder="Escribe tu mensaje aqui..."></textarea>
+            </div>
+            <div>
+                <input type="submit" value="Enviar mensaje">
+                <input type="reset" value="Limpiar">
+                <input type="button" value="Ver productos" onclick="alert(mostrarProductos())">
+            </div>
+            </fieldset>
+        </form>
+    </section>
+
+    <section>
+        <h2 class="animado">HORARIOS</h2>
+        <table class="animado animado-retraso1" summary="Horarios de atencion al cliente">
+            <caption>Atencion al Cliente</caption>
+            <colgroup>
+                <col style="width:40%;">
+                <col style="width:35%;">
+                <col style="width:25%;">
+            </colgroup>
+            <thead>
+                <tr>
+                    <th id="dia" scope="col">Dia</th>
+                    <th id="horario" scope="col">Horario</th>
+                    <th id="estado" scope="col">Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td headers="dia" scope="row">Lunes a Viernes</td>
+                    <td headers="horario">9:00 - 18:00</td>
+                    <td headers="estado" style="background:#d4edda;color:#155724;font-weight:600;">Abierto</td>
+                </tr>
+                <tr>
+                    <td headers="dia" scope="row">Sabado</td>
+                    <td headers="horario">10:00 - 14:00</td>
+                    <td headers="estado" style="background:#fff3cd;color:#856404;font-weight:600;">Medio dia</td>
+                </tr>
+                <tr>
+                    <td headers="dia" scope="row">Domingo</td>
+                    <td headers="horario">Cerrado</td>
+                    <td headers="estado" style="background:#f8d7da;color:#721c24;font-weight:600;">Cerrado</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3" style="text-align:center;font-size:0.85rem;color:#999;">Horarios sujetos a cambios en dias festivos</td>
+                </tr>
+            </tfoot>
+        </table>
+    </section>
+
+    <section>
+        <h2 class="animado">SUCURSALES</h2>
+        <ul class="lista-personalizada animado animado-retraso1">
+            <li><strong>Mexico</strong> &mdash; Av. Reforma 222, CDMX</li>
+            <li><strong>USA</strong> &mdash; 1 Coca-Cola Plaza, Atlanta, GA</li>
+            <li><strong>Espana</strong> &mdash; Calle de la Bebida 45, Madrid</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer>
+    <p style="color:#999;text-indent:0;text-align:center;">&copy; 2026 Coca-Cola Experience</p>
+    <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:8px;">
+        <a href="../index.html">Inicio</a>
+        <a href="mailto:info@coca-cola-experience.com">Email</a>
+        <a href="ftp://files.coca-cola.com/pub/">FTP</a>
+    </div>
+</footer>
+
+<script type="text/javascript" src="../js/scripts.js"></script>
+<script type="text/javascript">
+    window.onload = function() {
+        init();
+        var opciones = ["Consulta", "Pedido", "Sugerencia", "Reclamo"];
+        for (var i = 0; i < opciones.length; i++) console.log("Opcion:", opciones[i]);
+        var cont = 0; while (cont < 3) { console.log("While:", cont); cont++; }
+        var email = "contacto@coca-cola.com";
+        console.log("Mayusculas:", email.toUpperCase());
+        console.log("Substring:", email.substring(0, 5));
+        console.log("CharAt:", email.charAt(3));
+    };
+</script>
+</body>
+</html>

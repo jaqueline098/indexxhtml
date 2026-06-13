@@ -1,0 +1,374 @@
+/* ============================================= */
+/*  JAVASCRIPT - SITIO WEB COCA-COLA            */
+/*  Incluye: operadores, control, strings,      */
+/*  arreglos, numeros, funciones                */
+/* ============================================= */
+
+// =============================================
+// DECLARACION DE VARIABLES (var)
+// =============================================
+var nombreSitio = "Coca-Cola Experience";
+var anioFundacion = 1886;
+var eslogan = "Destapa la felicidad";
+var precioVainilla = 1.50;
+var precioZero = 1.50;
+var precioLight = 1.50;
+var stockVainilla = 100;
+var stockZero = 150;
+var stockLight = 120;
+var impuesto = 0.13;
+var descuento = 0.10;
+var visitantes = 0;
+
+// Variables con caracteres especiales (mecanismo de escape)
+var mensajeBienvenida = "Bienvenido a \"Coca-Cola\" Experience\nDisfruta nuestros productos:\tCoca-Cola Vainilla, Zero y Light";
+var rutaLogo = "images\\logo-coca-cola.png";
+var copyright = "Coca-Cola\u00AE 2026";
+
+// =============================================
+// ARREGLOS
+// =============================================
+var productos = ["Coca-Cola Vainilla", "Coca-Cola Zero", "Coca-Cola Light"];
+var precios = [1.50, 1.50, 1.50];
+var sabores = ["Vainilla", "Zero Az\u00facar", "Light"];
+var colores = ["Rojo", "Negro", "Plateado"];
+
+// Arreglo multidimensional
+var inventario = [
+    ["Vainilla", 100, 1.50],
+    ["Zero", 150, 1.50],
+    ["Light", 120, 1.50]
+];
+
+// Arreglo vacio para llenar con operaciones
+var carrito = [];
+
+// =============================================
+// OPERADORES
+// =============================================
+var a = 10;
+var b = 5;
+var c = 3;
+
+// Asignacion
+var resultado = 0;
+
+// Matematicos
+resultado = a + b;      // suma
+resultado = a - b;      // resta
+resultado = a * b;      // multiplicacion
+resultado = a / b;      // division
+resultado = a % c;      // modulo
+
+// Incremento y decremento
+visitantes++;            // incremento
+var contador = 10;
+contador--;              // decremento
+
+// Relacionales
+var mayorQue = a > b;       // true
+var menorQue = b < c;       // false
+var igualQue = a == 10;     // true
+var estrictamenteIgual = a === 10;  // true
+var diferente = a != b;     // true
+
+// Logicos
+var andLogico = (a > b) && (b > c);   // AND
+var orLogico = (a < b) || (b > c);    // OR
+var negacion = !(a > b);              // Negacion
+
+// =============================================
+// COMENTARIOS
+// =============================================
+/*
+ * Este bloque de comentario
+ * explica las operaciones
+ * del programa JavaScript
+ */
+
+// Comentario de una linea: calculo de precio con impuesto
+
+// =============================================
+// ESTRUCTURAS DE CONTROL
+// =============================================
+
+// if
+function verificarStock(producto, cantidad) {
+    var i;
+    for (i = 0; i < inventario.length; i++) {
+        if (inventario[i][0] === producto) {
+            if (inventario[i][1] >= cantidad) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+// if-else
+function calcularPrecio(producto, cantidad) {
+    var precioBase = 0;
+    if (producto === "Vainilla") {
+        precioBase = precioVainilla;
+    } else if (producto === "Zero") {
+        precioBase = precioZero;
+    } else if (producto === "Light") {
+        precioBase = precioLight;
+    } else {
+        return -1;
+    }
+    var subtotal = precioBase * cantidad;
+    var total = subtotal + (subtotal * impuesto);
+    if (cantidad >= 12) {
+        total = total - (total * descuento);
+    }
+    return total;
+}
+
+// for
+function mostrarProductos() {
+    var i;
+    var lista = "";
+    for (i = 0; i < productos.length; i++) {
+        lista += (i + 1) + ". " + productos[i] + " - $" + precios[i].toFixed(2) + "\n";
+    }
+    return lista;
+}
+
+// for...in
+function mostrarInventario() {
+    var resultado = "INVENTARIO COMPLETO:\n";
+    var i;
+    for (i in inventario) {
+        resultado += "Producto: " + inventario[i][0] +
+                     ", Stock: " + inventario[i][1] +
+                     ", Precio: $" + inventario[i][2].toFixed(2) + "\n";
+    }
+    return resultado;
+}
+
+// Combinacion de estructuras
+function procesarPedido(producto, cantidad) {
+    // if dentro de for
+    var i;
+    for (i = 0; i < inventario.length; i++) {
+        if (inventario[i][0] === producto && inventario[i][1] >= cantidad) {
+            inventario[i][1] -= cantidad;
+            var total = calcularPrecio(producto, cantidad);
+            if (total > 0) {
+                carrito.push(producto + " x" + cantidad + " = $" + total.toFixed(2));
+                return total;
+            }
+        }
+    }
+    return -1;
+}
+
+// =============================================
+// OPERACIONES CON CADENAS DE TEXTO
+// =============================================
+function operacionesCadenas(texto) {
+    var longitud = texto.length;                        // length()
+    var mayusculas = texto.toUpperCase();               // toUpperCase()
+    var minusculas = texto.toLowerCase();               // toLowerCase()
+    var primerCaracter = texto.charAt(0);               // charAt()
+    var subcadena = texto.substring(0, 5);              // substring()
+    var palabras = texto.split(" ");                    // split()
+    var concat1 = texto + " - " + eslogan;              // operador +
+    var concat2 = texto.concat(" - ", eslogan);         // concat()
+
+    return {
+        longitud: longitud,
+        mayusculas: mayusculas,
+        minusculas: minusculas,
+        primerCaracter: primerCaracter,
+        subcadena: subcadena,
+        palabras: palabras,
+        concatenacion1: concat1,
+        concatenacion2: concat2
+    };
+}
+
+// =============================================
+// OPERACIONES CON ARREGLOS
+// =============================================
+function operacionesArreglos() {
+    var frutas = ["Manzana", "Pera", "Uva", "Naranja"];
+    var longitud = frutas.length;                           // length()
+    var numeros = [1, 2, 3];
+    var combinado = frutas.concat(numeros);                 // concat()
+    var unido = frutas.join(" - ");                         // join()
+    var ultimo = frutas.pop();                              // pop()
+    var nuevaLongitud = frutas.push("Sandia");              // push()
+    var primero = frutas.shift();                           // shift()
+    var nuevaLongitud2 = frutas.unshift("Fresa");           // unshift()
+    var invertido = frutas.reverse();                       // reverse()
+
+    return {
+        longitud: longitud,
+        combinado: combinado,
+        unido: unido,
+        ultimo: ultimo,
+        nuevoArreglo: frutas,
+        invertido: invertido
+    };
+}
+
+// =============================================
+// OPERACIONES CON NUMEROS
+// =============================================
+function operacionesNumeros(numero) {
+    if (isNaN(numero)) {                                    // NaN()
+        return "Error: El valor no es un numero";
+    }
+    return numero * 2;
+}
+
+// =============================================
+// FUNCIONES DEL SITIO
+// =============================================
+
+// Funcion: mostrar mensaje de bienvenida
+function mostrarBienvenida() {
+    visitantes++;
+    alert(mensajeBienvenida + "\n\nVisitante #" + visitantes);
+}
+
+// Funcion: agregar al carrito
+function agregarCarrito(producto) {
+    carrito.push(producto);
+    actualizarCarrito();
+}
+
+// Funcion: actualizar carrito en pantalla
+function actualizarCarrito() {
+    var lista = document.getElementById("lista-carrito");
+    var total = document.getElementById("total-carrito");
+    if (lista && total) {
+        lista.innerHTML = "";
+        var suma = 0;
+        var i;
+        for (i = 0; i < carrito.length; i++) {
+            var item = document.createElement("li");
+            item.textContent = carrito[i];
+            lista.appendChild(item);
+            // Extraer precio del string
+            var partes = carrito[i].split("= $");
+            if (partes.length > 1) {
+                suma += parseFloat(partes[1]);
+            }
+        }
+        total.textContent = "$" + suma.toFixed(2);
+    }
+}
+
+// Funcion: validar formulario
+function validarFormulario() {
+    var nombre = document.getElementById("nombre");
+    var email = document.getElementById("email");
+    var telefono = document.getElementById("telefono");
+    var mensaje = document.getElementById("mensaje-error");
+    var errores = [];
+
+    if (!nombre || nombre.value.trim() === "") {
+        errores.push("El nombre es obligatorio");
+    }
+
+    if (!email || email.value.trim() === "") {
+        errores.push("El email es obligatorio");
+    } else if (email.value.indexOf("@") === -1) {
+        errores.push("El email debe contener @");
+    }
+
+    if (!telefono || telefono.value.trim() === "") {
+        errores.push("El telefono es obligatorio");
+    } else if (telefono.value.length < 8) {
+        errores.push("El telefono debe tener al menos 8 digitos");
+    }
+
+    if (errores.length > 0) {
+        if (mensaje) {
+            mensaje.innerHTML = "<strong>Errores:</strong><br>" + errores.join("<br>");
+            mensaje.style.display = "block";
+        }
+        return false;
+    }
+
+    if (mensaje) {
+        mensaje.innerHTML = "<strong>Formulario enviado correctamente!</strong>";
+        mensaje.style.color = "#008000";
+        mensaje.style.display = "block";
+    }
+    return true;
+}
+
+// Funcion: mostrar informacion de productos
+function mostrarInfoProducto(producto) {
+    var i;
+    for (i = 0; i < inventario.length; i++) {
+        if (inventario[i][0] === producto) {
+            var info = "Producto: " + inventario[i][0] + "\n";
+            info += "Stock disponible: " + inventario[i][1] + "\n";
+            info += "Precio unitario: $" + inventario[i][2].toFixed(2) + "\n";
+            info += "Precio con impuesto: $" + (inventario[i][2] * 1.13).toFixed(2);
+            alert(info);
+            return;
+        }
+    }
+    alert("Producto no encontrado");
+}
+
+// Funcion: cambiar color de fondo
+function cambiarColor(color) {
+    document.body.style.background = color;
+}
+
+// Funcion: mostrar/ocultar seccion
+function toggleSeccion(id) {
+    var elemento = document.getElementById(id);
+    if (elemento) {
+        if (elemento.style.display === "none") {
+            elemento.style.display = "block";
+        } else {
+            elemento.style.display = "none";
+        }
+    }
+}
+
+// Inicializacion al cargar la pagina
+function init() {
+    // Mostrar informacion por consola
+    console.log("=== Coca-Cola Experience ===");
+    console.log("Productos disponibles:", productos);
+    console.log(mostrarInventario());
+    console.log("Operaciones con cadenas:", operacionesCadenas("Coca-Cola"));
+
+    // Prueba de operadores
+    console.log("Operadores matematicos: 10 + 5 =", (10 + 5));
+    console.log("Operadores logicos AND:", (10 > 5 && 5 > 3));
+    console.log("Operadores logicos OR:", (10 < 5 || 5 > 3));
+    console.log("Negacion:", !(10 < 5));
+    console.log("Incremento:", visitantes);
+
+    // Prueba de NaN
+    console.log("NaN test:", operacionesNumeros("ABC"));
+    console.log("NaN test:", operacionesNumeros(42));
+
+    // Prueba de strings
+    var testStr = operacionesCadenas("Hola Coca-Cola");
+    console.log("String length:", testStr.longitud);
+    console.log("String uppercase:", testStr.mayusculas);
+    console.log("String lowercase:", testStr.minusculas);
+    console.log("Char at 0:", testStr.primerCaracter);
+    console.log("Substring:", testStr.subcadena);
+    console.log("Split:", testStr.palabras);
+
+    // Prueba de arreglos
+    var testArr = operacionesArreglos();
+    console.log("Array length:", testArr.longitud);
+    console.log("Array concat:", testArr.combinado);
+    console.log("Array join:", testArr.unido);
+    console.log("Array pop:", testArr.ultimo);
+    console.log("Array final:", testArr.nuevoArreglo);
+    console.log("Array final:", testArr.nuevoArreglo);
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Coca-Cola Light &bull; Ligera y Refrescante</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="stylesheet" type="text/css" href="../css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        .hero-light {
+            background: linear-gradient(135deg, #E0E0E0, #C0C0C0, #A0A0A0);
+            color: #1A1A1A; padding: 48px 32px; border-radius: 24px; text-align: center;
+            position: relative; overflow: hidden; margin-bottom: 32px;
+        }
+        .hero-light::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 30% 70%, rgba(255,255,255,0.6), transparent 50%);
+        }
+        .hero-light * { position: relative; z-index: 1; }
+        .hero-light h1 { color: #333; }
+        .hero-light p { color: #555; text-indent: 0; text-align: center; max-width: 500px; margin: 0 auto; }
+    </style>
+</head>
+<body>
+<noscript><div style="background:#FFD700;padding:16px;text-align:center;font-weight:600;border-bottom:3px solid #999;">JavaScript deshabilitado. Activalo para una experiencia completa.</div></noscript>
+
+<header>
+    <span class="badge badge-silver">Clasico 1982</span>
+    <h1>COCA-COLA LIGHT</h1>
+    <p>Ligera, refrescante, deliciosa</p>
+</header>
+
+<nav>
+    <a href="../index.html" class="boton">Inicio</a>
+    <a href="vainilla.html" class="boton">Vainilla</a>
+    <a href="zero.html" class="boton">Zero</a>
+    <a href="light.html" class="boton" style="background:#666;color:white;">Light</a>
+    <a href="contacto.html" class="boton">Contacto</a>
+</nav>
+
+<main>
+
+    <section class="hero-light sin-borde sin-sombra">
+        <span class="badge" style="background:#666;color:white;">Lanzado 1982</span>
+        <h1 class="animado animado-retraso1">LIGHT</h1>
+        <p class="animado animado-retraso2">La original baja en calorias que revoluciono la industria.</p>
+    </section>
+
+    <section>
+        <h2 class="animado">LA LEYENDA LIGERA</h2>
+        <p class="letra-capital animado animado-retraso1">
+            <strong>Coca-Cola Light</strong> (Diet Coke internacional) fue lanzada en <strong>1982</strong>
+            como la primera version baja en calorias. Con solo <strong>1 calor&iacute;a</strong> por lata,
+            <em>revoluciono la industria</em> de los refrescos.
+        </p>
+        <blockquote class="animado animado-retraso2">
+            &ldquo;Coca-Cola Light revoluciono la industria al demostrar que se podia disfrutar
+            un sabor delicioso sin las calorias.&rdquo;
+            <cite>&mdash; Archivos Corporativos, TCCC</cite>
+        </blockquote>
+        <h5 class="animado animado-retraso3">Baja en calorias desde 1982</h5>
+        <h6 class="animado animado-retraso3">El original ligero</h6>
+        <p class="animado animado-retraso3">
+            <ins>Dato: Primer producto en usar aspartame comercialmente</ins><br>
+            <del>Antes solo existia la version original azucarada</del>
+        </p>
+    </section>
+
+    <section>
+        <h2 class="animado">DIFERENCIAS</h2>
+        <ul class="lista-personalizada animado animado-retraso1">
+            <li><strong>Light</strong> &mdash; Aspartame, sabor distintivo, 1982</li>
+            <li><strong>Zero</strong> &mdash; Aspartame + Acesulfame K, 2005</li>
+            <li><strong>Light</strong> &mdash; 1 calor&iacute;a vs Zero: 0 calorias</li>
+        </ul>
+
+        <h3 class="animado">Presentaciones</h3>
+        <ol class="lista-ordenada animado animado-retraso1">
+            <li>Lata 355ml</li>
+            <li>Botella 500ml</li>
+            <li>Botella 600ml</li>
+            <li>Botella 2 litros</li>
+        </ol>
+
+        <h3 class="animado">Glosario</h3>
+        <dl class="lista-definicion animado animado-retraso1">
+            <dt><dfn>Aspartame</dfn></dt>
+            <dd>Edulcorante artificial 200x mas dulce que el azucar</dd>
+            <dt><dfn>Diet Coke</dfn></dt>
+            <dd>Nombre internacional de Coca-Cola Light</dd>
+        </dl>
+    </section>
+
+    <section>
+        <h2 class="animado">LINEA DEL TIEMPO</h2>
+        <table class="animado animado-retraso1" summary="Linea del tiempo historica de Coca-Cola">
+            <caption>Evolucion Coca-Cola</caption>
+            <colgroup>
+                <col style="width:20%;">
+                <col style="width:30%;">
+                <col style="width:50%;">
+            </colgroup>
+            <thead>
+                <tr>
+                    <th id="anio" scope="col">Ano</th>
+                    <th id="evento" scope="col">Evento</th>
+                    <th id="detalle" scope="col">Detalle</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td headers="anio" scope="row">1886</td><td headers="evento">Creacion</td><td headers="detalle">John Pemberton crea la formula</td></tr>
+                <tr><td headers="anio" scope="row">1982</td><td headers="evento">Light</td><td headers="detalle">Primera version baja en calorias</td></tr>
+                <tr><td headers="anio" scope="row">2002</td><td headers="evento">Vainilla</td><td headers="detalle">Con extracto de vainilla</td></tr>
+                <tr><td headers="anio" scope="row">2005</td><td headers="evento">Zero</td><td headers="detalle">Cero azucar, mismo sabor</td></tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3" style="text-align:center;font-size:0.85rem;color:#999;">Linea del tiempo de innovacion Coca-Cola</td>
+                </tr>
+            </tfoot>
+        </table>
+    </section>
+
+    <section>
+        <h2 class="animado">GALERIA</h2>
+        <div class="flex-container">
+            <div class="producto-card animado animado-retraso1">
+                <img src="../images/coca-light.svg" alt="Lata de Coca-Cola Light color plateado" name="light-lata" height="250" width="120" border="0" class="img-redonda" style="border-radius:12px;">
+                <h3>Coca-Cola Light</h3>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="animado">REGISTRO</h2>
+        <form action="procesar-registro.php" method="post" class="animado animado-retraso1">
+            <fieldset style="border:2px solid #C0C0C0;border-radius:16px;padding:24px;background:rgba(255,255,255,0.5);">
+            <legend style="font-family:Impact,'Arial Black',sans-serif;color:#666;padding:0 12px;font-size:1.2rem;text-transform:uppercase;">Registro Light</legend>
+            <div>
+                <label for="nombre-reg">Nombre</label>
+                <input type="text" id="nombre-reg" name="nombre" value="" size="35" maxlength="40">
+            </div>
+            <div>
+                <label for="email-reg">Email</label>
+                <input type="email" id="email-reg" name="email" value="" size="35" maxlength="60">
+            </div>
+            <div>
+                <label for="frecuencia">Frecuencia de consumo</label>
+                <select id="frecuencia" name="frecuencia">
+                    <option value="diario">Diario</option>
+                    <option value="semanal" selected>Semanal</option>
+                    <option value="mensual">Mensual</option>
+                    <option value="ocasional">Ocasional</option>
+                </select>
+            </div>
+            <div>
+                <label>Intereses</label>
+                <label style="display:inline-flex;align-items:center;margin-right:16px;cursor:pointer;">
+                    <input type="checkbox" name="intereses[]" value="light" checked> Light
+                </label>
+                <label style="display:inline-flex;align-items:center;margin-right:16px;cursor:pointer;">
+                    <input type="checkbox" name="intereses[]" value="zero"> Zero
+                </label>
+                <label style="display:inline-flex;align-items:center;cursor:pointer;">
+                    <input type="checkbox" name="intereses[]" value="vainilla"> Vainilla
+                </label>
+            </div>
+            <div>
+                <input type="submit" value="Registrarse">
+                <input type="reset" value="Limpiar">
+                <input type="button" value="Saludar" onclick="alert('Bienvenido a Coca-Cola Light!')">
+            </div>
+            </fieldset>
+        </form>
+    </section>
+
+    <hr style="border:none;border-top:2px solid #C0C0C0;margin:48px 0;opacity:0.3;">
+
+</main>
+
+<footer>
+    <p style="color:#999;text-indent:0;text-align:center;">&copy; 2026 Coca-Cola Experience</p>
+    <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:8px;">
+        <a href="../index.html">Inicio</a>
+        <a href="mailto:info@coca-cola-experience.com">Email</a>
+    </div>
+</footer>
+
+<script type="text/javascript" src="../js/scripts.js"></script>
+<script type="text/javascript">
+    window.onload = function() {
+        init();
+        var edad = 25;
+        if (edad >= 18) console.log("Mayor de edad");
+        else console.log("Menor de edad");
+        for (var m = 0; m < 3; m++) console.log("Iteracion:", m);
+        var txt = "Coca-Cola Light es refrescante";
+        console.log("Split:", txt.split(" "));
+        console.log("Join:", txt.split(" ").join("-"));
+        console.log("NaN('hola'):", isNaN("hola"));
+        console.log("NaN(123):", isNaN(123));
+    };
+</script>
+</body>
+</html>
